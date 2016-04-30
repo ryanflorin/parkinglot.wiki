@@ -5,22 +5,29 @@ Current Status
 * Vehicles can arrive and depart.
 ** When departing, no statistics are yet saved.
 * Jobs are assigned to vehicles and can complete.
-** It is unknown what will happen if a vehicle leaves for a job is complete.
+* VM Migration has been added
+** congestion is not yet considered
+** there is no guarantee that the vehicle being migrated to will last any longer than the current vehicle.   This must be added.
 * Parking lot is initialized poorly
 * Distribution models are not developed yet
 
-ToDos (For Intrusive changes Part III)
-* Test cars entering and leaving
-* Test Jobs 
-* Add Data "Backing up"
-* Add VM Migration
+ToDos
+* Add Data Migration
 * Reintegrate Congestion Model
 * Fix naming of class methods - I couldn't decide on camelCase or PascalCase.  I'll go back and update them all to PascalCase for class methods and variables, and camelCase for local variables.
 * Consider changing the Job and car maps to lists, the Map access functionality isn't used very much.  
+* Create separate structures for jobs in different statuses.  This would make the job loops a little quicker.
+
+Intrusive changes Part III
+* Updated the job map to be a map<int, job*>.  Again, this was done because changes to the job were not being saved properly.
+* Fixed a bug where the job assigned to a leaving car would not be removed properly.
+* Started with the VM Migration.  It appears to be working properly; additional testing will be done.
+** The VM Migration does not adhere to any congestion model yet.
 
 Intrusive changes Part II
 * added job pointer to Car object, and car pointer to Job object
 ** This was done because keeping track of the job_number in the car object and the car_number in the job object was becoming a pain.
+* Updated the car map to be a map<int, car*>.   This was done because the changes made to the car were not being saved properly.
 * continue rearranging the program guts.
 
 Intrusive changes part I
