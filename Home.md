@@ -12,8 +12,11 @@ Current Status
 * Distribution models are not developed yet
 
 ToDos
-* Add Data Migration
-* Reintegrate Congestion Model
+* Add Data Migration.
+* Reintegrate Congestion Model.
+* integrate Statistics Model.
+* Update distribution models.
+* Fix the Initial setup of the parking lot.
 * Fix naming of class methods - I couldn't decide on camelCase or PascalCase.  I'll go back and update them all to PascalCase for class methods and variables, and camelCase for local variables.
 * Consider changing the Job and car maps to lists, the Map access functionality isn't used very much.  
 * Create separate structures for jobs in different statuses.  This would make the job loops a little quicker.
