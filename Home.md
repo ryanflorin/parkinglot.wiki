@@ -1,7 +1,7 @@
 Welcome to the parkinglot wiki!
 
-<Classes>
 
+[Classes]
 
 Current Status
 * Vehicles can arrive and depart.
