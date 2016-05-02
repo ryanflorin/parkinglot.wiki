@@ -14,6 +14,7 @@ Current Status
 ** there is no guarantee that the vehicle being migrated to will last any longer than the current vehicle.   This must be added.
 * Parking lot is initialized poorly
 * Distribution models are not developed yet
+* Two levels of logging have been added (info and debug)
 
 ToDos
 * Add Data Migration.
