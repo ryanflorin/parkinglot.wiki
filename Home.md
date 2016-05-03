@@ -1,9 +1,9 @@
 Welcome to the parkinglot wiki!
 
 
-An Explanation of the Classes in the Code: [[Classes]]
+[[An Explanation of the Classes in the Code | Classes]]
 <br/>
-An Explanation of Pointers [[Pointers]]
+[[An Brief Explanation of Pointers | Pointers]]
 
 Current Status
 * Vehicles can arrive and depart.
