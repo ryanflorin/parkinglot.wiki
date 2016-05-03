@@ -1,6 +1,7 @@
 Welcome to the parkinglot wiki!
 
 [[How To Build | Building]]
+<br/>
 [[An Explanation of the Classes in the Code | Classes]]
 <br/>
 [[An Brief Explanation of Pointers | Pointers]]
