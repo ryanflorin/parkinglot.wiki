@@ -1,0 +1,49 @@
+Congestion
+* A congestion model is needed to handle how much bandwidth is available to each VM migration and data migration.  The congestion model needs to allow for statistics at the cluster, group, and region level.  The overall bandwidth at each level should be configurable.
+
+Statistics
+* The statistics Model will handle all statistics.  It should include methods for logging certain activities which can be outputted at the end.  Statistics to include are number of completed jobs, average network utilization, number failed jobs, number of VM Migrations, etc.
+
+Data Migration
+* Data should be migrated to x number of vehicles.
+
+VMMigration
+* a VM can be migrated when the vehicle will be leaving soon.  The VM can not be restarted unless the VM completes migration and the host machine has the proper data.
+
+Job Splitting
+* We are looking to simulation Map/Reduce jobs.  Even though there are 2 main steps, we can further split a Map job into separate pieces.  If splitting the job into x pieces, then after the first piece is processed, then 1/x of the data will be backed up.  Then after the second piece is processed, the next 1/x part of the data will be backed up.  This continues until the job is completely processed.  After VM Migration, the job can be restarted at "piece" n if all of the first n pieces of that job are backed up and the VM is completely migrated.
+
+Initialization
+* At start the parking lot is initilized poorly.  We need a more realistic parking lot to start with.
+
+Scaling
+* Currently the code has been tested with a very small limited size data.  The parking lot should be increased slowly and tested for functionality.
+
+"Airport" distribution
+* In the original code set, the car arrival and departures were set from an "airport" arrival file.  This distribution should be coded and made available in the CarResidencyArrival and Departure.
+
+Job Queue
+* When all the vehicles are assigned a job, then the job is assigned to a jobQueue.  Currently this jobQueue is a "coffin" for new jobs.  Instead, a job should be assigned from the queue if a car becomes available.  The statistics Model should report on the average length of the Queue, and should include this time in the job's "Total completion time" statistic.
+
+Use x% of vehicles
+* There should be a configurable value to set the percentage of vehicles that may be assigned a job in a single cluster.  
+
+Handle different time steps
+* Any place where there is logic that uses the time, or time step, the timeModel should be used to get that time step.  The timestep will allow the simualtion to run at different time increments.
+
+Makefile
+* Currently the Makefile is simple, and the headers and class files are all included in main.cpp.  This can be changed to have them all linked from the makefile.  I prefer this option as it is more standard.
+
+
+JobMap -optimize
+* review the jobmap and optimize.  Does it make sense to keep this a Map, or will a list work better?  Does it makes sense to split the VMMigration/DataMigration/Processing jobs into their own list?
+
+CarMap -optimize
+* Does it makes sense to keep this a Map, or will a list work better?
+
+Clear Out Trace Logging Code
+* There is some initial test logging that will be added (and has been added).  Perhaps we change
+
+Clean Jobs Object
+Clean Cars Object
+After VM Migration, what is the next step?
