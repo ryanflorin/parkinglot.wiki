@@ -42,8 +42,13 @@ CarMap -optimize
 * Does it makes sense to keep this a Map, or will a list work better?
 
 Clear Out Trace Logging Code
-* There is some initial test logging that will be added (and has been added).  Perhaps we change
+* There is some initial test logging that will be added (and has been added).  Perhaps we keep this as "*trace <<" and leave it in there.
 
 Clean Jobs Object
+* The Job object still has some code from the initial code base.  This needs to be cleaned.
+
 Clean Cars Object
+* The Car object still has some code from the initial code base.  This needs to be cleaned.
+
 After VM Migration, what is the next step?
+* When VM Migration is complete a few things needs to occur.  First, we need to verify it has the correct data.  Second, it needs to determine if it should be backing up or processing.
