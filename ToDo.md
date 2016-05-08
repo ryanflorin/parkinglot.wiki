@@ -1,5 +1,11 @@
 Congestion
-* A congestion model is needed to handle how much bandwidth is available to each VM migration and data migration.  The congestion model needs to allow for statistics at the cluster, group, and region level.  The overall bandwidth at each level should be configurable.
+* Data Migration and VM Migration occurs over the network fabric.  To simulate how much network bandwidth is available at each level (cluster, group, region, datacenter), then a congestion model must be implemented.  The congestion model will handle keeping track of the network congestion at each link in the network.
+    * The congestion model will need to be aware of all jobs that are migrating data or virtual machines.  
+    * The congestion model will need to be aware of all cars where data is being migrated from/to and cars where VMs are being migrated from/to.
+    * The congestion model will need to calculate the bandwidth of each link in the network.  See [[Network Structure]] for specific details of the network.
+    * The bandwidth of each level will be configurable.
+    * Statistics on the level of congestion at a certain point in time should be recorded.  A configuration should be able to turn this particular statistic on/off.  It is expected that this will create a lot of data and will slow down the model.
+    * Statistics on the average congestion for each link should be available after the simulation is complete.
 
 Statistics
 * The statistics Model will handle all statistics.  It should include methods for logging certain activities which can be outputted at the end.  Statistics to include are number of completed jobs, average network utilization, number failed jobs, number of VM Migrations, etc.
