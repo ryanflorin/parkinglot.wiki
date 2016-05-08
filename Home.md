@@ -10,14 +10,14 @@ Welcome to the parkinglot wiki!
 
 Current Status
 * Vehicles can arrive and depart.
-** When departing, no statistics are yet saved.
+    * When departing, no statistics are yet saved.
 * Jobs are assigned to vehicles and can complete.
 * VM Migration has been added
-** congestion is not yet considered
-** there is no guarantee that the vehicle being migrated to will last any longer than the current vehicle.   This must be added.
+    * congestion is not yet considered
+    * there is no guarantee that the vehicle being migrated to will last any longer than the current vehicle.   This must be added.
 * Parking lot is initialized poorly
-* Distribution models are not developed yet
-* Two levels of logging have been added (info and debug)
+* Distribution models have been added
+* Three levels of logging have been added (info, debug, trace)
 
 ToDos
 * Add Data Migration.
@@ -33,11 +33,11 @@ Intrusive changes Part III
 * Updated the job map to be a map<int, job*>.  Again, this was done because changes to the job were not being saved properly.
 * Fixed a bug where the job assigned to a leaving car would not be removed properly.
 * Started with the VM Migration.  It appears to be working properly; additional testing will be done.
-** The VM Migration does not adhere to any congestion model yet.
+    * The VM Migration does not adhere to any congestion model yet.
 
 Intrusive changes Part II
 * added job pointer to Car object, and car pointer to Job object
-** This was done because keeping track of the job_number in the car object and the car_number in the job object was becoming a pain.
+    * This was done because keeping track of the job_number in the car object and the car_number in the job object was becoming a pain.
 * Updated the car map to be a map<int, car*>.   This was done because the changes made to the car were not being saved properly.
 * continue rearranging the program guts.
 
