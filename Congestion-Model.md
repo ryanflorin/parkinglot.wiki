@@ -1,3 +1,6 @@
+#Congestion
+
+##The basics
 The following description the Congestion Model (found in NetworkModel)
 
 There are three phases to this model
@@ -17,11 +20,11 @@ ReserveBandwidth(MigrationJob* migrationJob)
 * This will be called at each time step by every data and vm migration.  
 * The model should save these MigrationJobs in some private data structure to be used later in the allocate step.
 
-Allocate()
+__Allocate()
 * This method will be used to determine how much bandwidth to allocate to each job.  Allocate will only run once all the jobs data and VM migrations have run the ReserveBandwidth.
 * This method will call into updateCongestionData
 
-updateCongestionData()
+__updateCongestionData()
 * This will update the congestion data for the current time period.  
 * I have the lastCongestionDataUpdate flag in there to help protect against trying to run twice for the same time.
 * The method will need to loop through each of the data and VM migrations that are being sent in the network.  These data and VM migrations will be "told" to the networkmodel at each time step by using the ReserveBandwidth method.   
@@ -30,7 +33,7 @@ updateCongestionData()
 * The method will need to ensure the total bandwidth for each data or VM migration does not exceed to bandwidth at the cluster, region, and group level.
 
 
-As an example:
+##Example
 
 Suppose there are three data migrations:
 * Car A in Cluster 1, Group 1, Region 1 is migrating data to Car B in Cluster 1, Group 1, Region 1
