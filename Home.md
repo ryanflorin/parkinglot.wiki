@@ -11,12 +11,40 @@ Welcome to the parkinglot wiki!
 Current Status
 * Vehicles can arrive and depart.
     * When departing, no statistics are yet saved.
-* Jobs are assigned to vehicles and can complete.
+* Jobs are assigned to vehicles in "Single Task" Jobs.  First the job will Process, then data will be migrated.  
+    * Once the processing is complete, then data migration will begin.
+* Data Migration has been added
+    * The Data Migration Set (the set of vehicles data is migration to) is currently randomly selected.
+    * Configuration.NumberOfDataBackupsRequired is used to determine how many vehicles to migrate data to.
+    * If not enough vehicles exist to migration to, then data migration will only occur on available vehicles.
+    * If a vehicle leaves while in another vehicles Data Migration Set, then no attempt will be made to replace this vehicle in the migration set.
+         * A vehicle leaving while data is being migrated TO it needs to be tested.
+    * Once data migration is complete, the data is removed from the vehicle.  This is because the job is completed immediately after data migration.  The Development Task "Job Splitting" will cover this.
 * VM Migration has been added
     * congestion is not yet considered
-    * there is no guarantee that the vehicle being migrated to will last any longer than the current vehicle.   This must be added.
+    * VM Migration starts when the host vehicle comes within Configuration.VMMigrationOffset time units from leaving.
+    * VM Migration is currently random.  Once migrated, the job will start processing where it left off.
+    * If the vehicle leaves while the VM is Migrating, the job will fail.
 * Parking lot is initialized poorly
 * Distribution models have been added
+    * Car Arrivals
+        * Poisson
+        * Static
+    * Car Departures
+        * Exponential
+        * Static
+    * Job Arrival
+        * Poisson
+        * Static
+    * Job VM Size
+        * Normal
+        * Static
+    * Job Data Size
+        * Normal
+        * Static
+    * Job Length
+        * Normal
+        * Static
 * Three levels of logging have been added (info, debug, trace)
 
 ToDos
