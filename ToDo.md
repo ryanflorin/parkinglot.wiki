@@ -13,14 +13,14 @@ __Congestion__
 __Statistics__
 * The statistics Model will handle all statistics.  It should include methods for logging certain activities which can be outputted at the end.  Statistics to include are number of completed jobs, average network utilization, number failed jobs, number of VM Migrations, etc.
 
-__Data Migration__
+__Data Migration__ (DONE)
 * Data is generated as a result of jobs being processed.  The data must be migrated after the job processing step.  
     * Data is migrated to a set of vehicles called the data migration set.
     * The number of vehicles in the job's data migration set is configurable.
     * When a vehicle leaves the network, it must be removed from the job's data migration set.
     * The amount of data to be migrated is a random variable.
 
-__VMMigration__
+__VMMigration__ (DONE)
 * a VM can be migrated when the vehicle will be leaving soon.  The VM can not be restarted unless the VM completes migration and the host machine has the proper data.
 
 
@@ -30,7 +30,7 @@ __Job Queue__
 * When all the vehicles are assigned a job, then the job is assigned to a jobQueue.  Currently this jobQueue is a "coffin" for new jobs.  Instead, a job should be assigned from the queue if a car becomes available.  The statistics Model should report on the average length of the Queue, and should include this time in the job's "Total completion time" statistic.
 
 __Job Splitting__
-* We are looking to simulation Map/Reduce jobs.  Even though there are 2 main steps, we can further split a Map job into separate pieces.  If splitting the job into x pieces, then after the first piece is processed, then 1/x of the data will be backed up.  Then after the second piece is processed, the next 1/x part of the data will be backed up.  This continues until the job is completely processed.  After VM Migration, the job can be restarted at "piece" n if all of the first n pieces of that job are backed up and the VM is completely migrated.
+* We are looking to simulation Map/Reduce jobs.  Even though there are 2 main steps, we can further split a Map job into separate pieces.  If splitting the job into x pieces, then after the first piece is processed, then 1/x of the data will be backed up.  Then after the second piece is processed, the next 1/x part of the data will be backed up.  This continues until the job is completely processed.  After VM Migration, the job can be restarted at "piece" n if all of the first n pieces of that job are backed up and the VM is completely migrated.  [[Scenarios are listed here|Job Splitting Migration Scenarios]]
 
 __After VM Migration, what is the next step?__
 * When VM Migration is complete a few things needs to occur.  First, we need to verify it has the correct data.  Second, it needs to determine if it should be backing up or processing.
