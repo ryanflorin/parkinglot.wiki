@@ -36,8 +36,15 @@ __After VM Migration, what is the next step?__
 * When VM Migration is complete a few things needs to occur.  First, we need to verify it has the correct data.  Second, it needs to determine if it should be backing up or processing.
 * Combine this with Job Splitting
 
+
+__Job Setup__
+* When the job is first assigned to the vehicle, we assume the vehicle has all the data it needs to begin the job.  Instead, some data should be transferred to the vehicle from the datacenter before processing can start.  Also, the VM should be migrated to the vehicle prior to it starting.
+
+
+
 __Failed Jobs__
 * When a job fails, there is no attempt to restart this job.  This functionality must be added.  Special attention needs to be given to record the full job completion time.
+* When the job fails, should it be added to the job Queue?  or should it be added to the front of the queue
 
 
 __Data Migration Set__
