@@ -2,9 +2,12 @@
 The following description the Congestion Model (found in NetworkModel)
 
 There are three phases to this model
+
 1. Initialize Phase
+
 2. Reserve Phase
   * The data and vm migration jobs will all be looped through and will reserve a "piece" of the network bandwidth
+
 3. Allocation Phase
   * Once the reserve phase is complete, the networkmodel will need to determine how much bandwidth to allocate to each job.  Then the allocate phase will update the job with the amount of bandwidth it gets.
 
@@ -14,7 +17,7 @@ Phase 2 and 3 will run at each time increment.
 __Initialize()__
 * this should setup the configuration values within the model
 
-ReserveBandwidth(MigrationJob* migrationJob)
+__ReserveBandwidth(MigrationJob* migrationJob)__
 * This will be called at each time step by every data and vm migration.  
 * The model should save these MigrationJobs in some private data structure to be used later in the allocate step.
 
